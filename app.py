@@ -1,5 +1,6 @@
 import pandas as pd
 import matplotlib.pyplot as plt
+from itertools import islice, combinations
 
 
 # load and clean data then put each transaction into set
@@ -82,9 +83,74 @@ def plot_frequent_itemsets(all_frequent):
     plt.xticks(rotation=45, ha="right")
     plt.show()
 
-# test Apriori
+
+# ==================================== 2. Represent Frequent in form of Association Rule & Extract the Strong Rules =================================
+
+def generate_AssocRule(all_freq):
+    rules = []
+    for numOfLevel,level in all_freq.items(): # numOfLevel -> 1,2,  Level -> {{A},{A,B},...}
+        if numOfLevel < 2:
+            continue
+        for itemset in level: # Level -> {{A},{A,B},...}
+            for j in range(1,len(itemset)):
+                for antecedent in combinations(itemset, j):  # Combinations(Itemset,NumOfItems) to generate Subsets from a Certain (Itemset), each subset contain (NumOfItems) Items
+                    antecedent=frozenset(antecedent)
+                    consequent=itemset-antecedent
+                    rules.append((antecedent,consequent))
+    print(f"✨✨✨✨✨✨✨ All Association Rules are: ✨✨✨✨✨✨✨")
+    for x in rules:
+        print(f" {x[0]} ---> {x[1]}")
+
+
+    return rules
+
+
+
+def generate_Strong_Rule(AllAssocRules,min_confidence,all_frequent):
+
+    strong_rules = []
+    for rule in AllAssocRules:
+        antecedent=rule[0]
+        consequent=rule[1]
+        itemset=antecedent | consequent
+
+        antecedent_support=all_frequent.get(len(antecedent),{}).get(antecedent)
+        itemset_support=all_frequent.get(len(itemset),{}).get(itemset)
+
+        confidence = itemset_support/antecedent_support
+
+        if confidence>=min_confidence:
+            strong_rules.append((antecedent,consequent,confidence))
+
+    print("✨✨✨✨✨✨✨ Strong Rules are: ✨✨✨✨✨✨✨")
+    for strong in strong_rules:
+        print(f" {strong[0]} ---> {strong[1]}")
+        print(f"confidence is {strong[2]:.2f}")
+
+    print("Thanks For your Time 😊")
+
+    return strong_rules
+
+
+
+
+
+
+
+
+
+
+
+
+# test Apriori 😍
+
+
 # transactions = load("data.csv")
 # all_freq =apriori_algo(0.6,transactions)
-# plot_frequent_itemsets(all_freq)
-
-
+# print(all_freq)
+#plot_frequent_itemsets(all_freq)
+# print("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++")
+#generate_combinatons(all_freq,transactions)
+# print("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++")
+# AllAssocRules=generate_AssocRule(all_freq)
+# generate_Strong_Rule(AllAssocRules,0.7,all_freq)
