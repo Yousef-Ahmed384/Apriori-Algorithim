@@ -15,7 +15,6 @@ def load (path):
         transactions.append(set(row))
     return transactions
 
-
 # takes itemset then calc its support using <= set operator
 def calc_support(itemset,transactions) :
     count = 0
@@ -49,7 +48,7 @@ def generate_frequent_itemsets(prev_frequent , k,minsupport ,transactions):
             if len(joinning_set) !=k :
                 continue
 
-            support =calc_support(joinning_set,transactions)
+            support = calc_support(joinning_set,transactions)
             if support >= minsupport:
                 new_frequent[joinning_set] =support
 
@@ -97,7 +96,7 @@ def generate_AssocRule(all_freq):
                     antecedent=frozenset(antecedent)
                     consequent=itemset-antecedent
                     rules.append((antecedent,consequent))
-    print(f"✨✨✨✨✨✨✨ All Association Rules are: ✨✨✨✨✨✨✨")
+    print(f"✨ All Association Rules are: ✨")
     for x in rules:
         print(f" {x[0]} ---> {x[1]}")
 
@@ -119,38 +118,59 @@ def generate_Strong_Rule(AllAssocRules,min_confidence,all_frequent):
 
         confidence = itemset_support/antecedent_support
 
-        if confidence>=min_confidence:
+        if confidence >= min_confidence:
             strong_rules.append((antecedent,consequent,confidence))
 
-    print("✨✨✨✨✨✨✨ Strong Rules are: ✨✨✨✨✨✨✨")
+    print("✨ Strong Rules are: ✨")
     for strong in strong_rules:
-        print(f" {strong[0]} ---> {strong[1]}")
+        print(f" {strong[0]} --> {strong[1]}")
         print(f"confidence is {strong[2]:.2f}")
 
-    print("Thanks For your Time 😊")
 
     return strong_rules
 
 
 
 
+# ======================================= Calculate Lift ======================================= #
+
+
+def calculate_lift(all_frequent):
+    freq_items = []
+    freq_single_items = all_freq[1]
+    for key in range(2, len(all_freq)):
+        freq_items.append(all_freq[key])
+
+    print("\n===== Lift Equation Results =====\n")
+    for multi_item_sets in freq_items:
+        for item in multi_item_sets:
+            numerator = multi_item_sets[item]
+            print(f"For Item Set: {item} Support = ", end="")
+            print(numerator)
+            denominator = 1
+            for singleItem in item:
+                print(f"For Item: {singleItem} Support = ", end="")
+                support = freq_single_items[frozenset({singleItem})]
+                print(support)
+                denominator *= support
+            lift = numerator / denominator
+            print(f"Lift for Previous Item sets is {lift}")
+            if(lift > 1):
+                print("The previous action has POSITIVE Correlation")
+            elif(lift < 1):
+                print("The previous action has NEGATIVE Correlation")
+            else:
+                print("The previous action occurs Independently / NO RELATION")
+            print("===========\n")
 
 
 
 
-
-
-
-
-# test Apriori 😍
-
-
-# transactions = load("data.csv")
-# all_freq =apriori_algo(0.6,transactions)
-# print(all_freq)
-#plot_frequent_itemsets(all_freq)
-# print("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++")
-#generate_combinatons(all_freq,transactions)
-# print("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++")
-# AllAssocRules=generate_AssocRule(all_freq)
-# generate_Strong_Rule(AllAssocRules,0.7,all_freq)
+transactions = load("data.csv")
+all_freq =apriori_algo(0.6,transactions)
+print(all_freq)
+calculate_lift(all_freq)
+plot_frequent_itemsets(all_freq)
+print("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++")
+AllAssocRules=generate_AssocRule(all_freq)
+generate_Strong_Rule(AllAssocRules,0.7,all_freq)
