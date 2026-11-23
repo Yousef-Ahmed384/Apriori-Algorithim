@@ -58,10 +58,12 @@ def apriori_algo(min_support,transactions):
 
     k=2
     all_freq ={1:current_frequent}
-    while current_frequent:
+    while True:
         current_frequent = generate_frequent_itemsets(current_frequent,k,min_support,transactions)
-        all_freq[k]=current_frequent
-        k=k+1
+        if(not current_frequent):
+           break
+        all_freq[k] = current_frequent
+        k += 1
     return all_freq
 
 
@@ -126,7 +128,6 @@ def generate_strong_rules(association_rules,min_confidence,frequent_items):
 
 
 
-
 # ======================================= Calculate Lift ======================================= #
 
 
@@ -157,6 +158,8 @@ def calculate_lift(frequent_items):
             else:
                 print("The previous action occurs Independently / NO RELATION")
             print("===========\n")
+
+# ======================================= Displaying Frequent Items for all levels ======================================= #
 
 def display_frequent_items(freqItems):
     for level in freqItems:
