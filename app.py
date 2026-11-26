@@ -5,11 +5,15 @@ from itertools import islice, combinations
 
 # load and clean data then put each transaction into set
 def load (path):
-    df = pd.read_csv(path)
+    if path.lower().endswith((".xls", ".xlsx")):
+        df = pd.read_excel(path)
+    elif path.lower().endswith(".csv"):
+        df = pd.read_csv(path)
+    
     rows =df["items"].dropna().str.upper().str.replace(" ","").str.split(",")
     transactions=[]
     for row in rows :
-        transactions.append(set(row))
+        transactions.append(set(item.strip() for item in row))
     return transactions
 
 # takes itemset then calculate its support using <= set operator
@@ -18,7 +22,7 @@ def calc_support(itemset,transactions) :
     for t in transactions:
         if itemset <= t:
             count = count+1
-    return count / len(transactions)
+    return count / len(transactions) if transactions else 0
 
 
 
@@ -134,7 +138,7 @@ def generate_strong_rules(association_rules,min_confidence,frequent_items):
 def calculate_lift(frequent_items):
     freq_items = []
     freq_single_items = frequent_items[1]
-    for key in range(2, len(frequent_items)):
+    for key in range(2, len(frequent_items) + 1):
         freq_items.append(frequent_items[key])
 
     print("\n===== Lift Equation Results =====\n")
@@ -169,14 +173,16 @@ def display_frequent_items(freqItems):
         print("=====================================")
 
 def main():
-    transactions = load("data.csv")
-    frequentItems =apriori_algo(0.6,transactions)
+    transactions = load("sample_data.csv")
+    min_support = float(input("Enter accurate & real Minimum Support: "))
+    min_confidence = float(input("Enter accurate & real Minimum Confidence: "))
+    frequentItems = apriori_algo(min_support, transactions)
     display_frequent_items(frequentItems)
     calculate_lift(frequentItems)
     plot_frequent_itemsets(frequentItems)
     print("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++\n")
     association_rules = generate_association_rules(frequentItems)
     print("\n+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++\n")
-    generate_strong_rules(association_rules,0.7,frequentItems)
+    generate_strong_rules(association_rules, min_confidence, frequentItems)
 
 main()
