@@ -6,16 +6,22 @@ The project analyzes purchasing patterns to identify frequently purchased produc
 
 ## Table of Contents
 
-- [Overview](#overview)
-- [Features](#features)
-- [Technologies](#technologies)
-- [Project Structure](#project-structure)
-- [Dataset Format](#dataset-format)
-- [Installation](#installation)
-- [Usage](#usage)
-- [Algorithm Workflow](#algorithm-workflow)
-- [Evaluation Metrics](#evaluation-metrics)
-- [Future Improvements](#future-improvements)
+- [Apriori Algorithm – Market Basket Analysis](#apriori-algorithm--market-basket-analysis)
+  - [Table of Contents](#table-of-contents)
+  - [Overview](#overview)
+  - [Features](#features)
+  - [Technologies](#technologies)
+  - [Project Structure](#project-structure)
+  - [Dataset Format](#dataset-format)
+  - [Installation](#installation)
+  - [Usage](#usage)
+  - [Algorithm Workflow](#algorithm-workflow)
+  - [Evaluation Metrics](#evaluation-metrics)
+    - [1. Support](#1-support)
+    - [2. Confidence](#2-confidence)
+    - [3. Lift](#3-lift)
+  - [Contributors](#contributors)
+  - [Copyright](#copyright)
 
 ## Overview
 
@@ -113,7 +119,7 @@ source venv/bin/activate
 **3. Install dependencies:**
 
 ```bash
-pip install pandas matplotlib openpyxl xlrd
+pip install pandas matplotlib openpyxl xlrd PySide6
 ```
 
 Alternatively:
@@ -127,8 +133,22 @@ pip install -r requirements.txt
 Run the application:
 
 ```bash
-python app.py
+python app.py `or`
+python3 app.py
 ```
+
+To use the graphical interface:
+
+```bash
+python gui.py `or`
+python3 gui.py
+```
+
+The GUI provides Dashboard, Dataset, Analysis, and Results sections. It reuses
+the functions in `app.py`, displays their printed output in a read-only console,
+and embeds frequent-itemset support and association-rule lift charts. Running
+`app.py` directly continues to launch the original interactive console
+application.
 
 Enter the requested thresholds:
 
@@ -197,14 +217,6 @@ Lift(A\rightarrow B)=
 | Greater than 1 | Positive association |
 | Less than 1 | Negative association |
 | Equal to 1 | Statistical independence |
-
-## Future Improvements
-
-- Implement Apriori candidate pruning to reduce unnecessary support calculations.
-- Optimize support calculation for larger datasets.
-- Improve input validation and error handling.
-- Enhance visualization for large numbers of itemsets.
-- Implement rule-based Lift calculation.
 
 ---
 

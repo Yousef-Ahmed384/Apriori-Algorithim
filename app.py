@@ -128,7 +128,7 @@ def generate_strong_rules(association_rules, min_confidence, frequent_items):
     return strong_rules
 
 
-# ======================================= Calculate Lift ======================================= #
+# ======================================= Calculating Lift ======================================= #
 
 
 def calculate_lift(frequent_items):
@@ -184,12 +184,13 @@ def main():
     generate_strong_rules(association_rules, min_confidence, frequentItems)
 
 
-main()
-while True:
-    answer = input("Do you want to Try Again? (y/n): ").lower()
-    if answer == "y":
-        main()
-    elif answer == "n":
-        break
-    else:
-        print("Please enter y/n.")
+if __name__ == "__main__":
+    main()
+    while True:
+        answer = input("Do you want to Try Again? (y/n): ").lower()
+        if answer == "y":
+            main()
+        elif answer == "n":
+            break
+        else:
+            print("Please enter y/n.")
