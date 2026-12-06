@@ -60,11 +60,13 @@ This project implements the algorithm from scratch using Python, allowing users 
 Apriori-Algorithm/
 │
 ├── app.py
+├── gui.py
 ├── data.csv
 └── README.md
 ```
 
 - `app.py`: Main implementation of the Apriori algorithm.
+- `gui.py`: Main implementation of the Visualization Window.
 - `data.csv`: Example transactional dataset.
 - `README.md`: Project documentation.
 
@@ -122,11 +124,6 @@ source venv/bin/activate
 pip install pandas matplotlib openpyxl xlrd PySide6
 ```
 
-Alternatively:
-
-```bash
-pip install -r requirements.txt
-```
 
 ## Usage
 
