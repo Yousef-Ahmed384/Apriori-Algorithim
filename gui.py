@@ -714,7 +714,7 @@ class AnalysisWindow(QMainWindow):
         self.rule_stat.value_label.setText(
             f"{len(self.strong_rules):,}" if self.analysis_completed else "—"
         )
-r
+
 
 def main():
     application = QApplication(sys.argv)
